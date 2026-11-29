@@ -3,20 +3,50 @@ const nav = document.querySelector(".nav-links");
 const progressBar = document.querySelector(".scroll-progress span");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Accessible mobile navigation
+function closeMenu({ returnFocus = false } = {}) {
+  if (!menuButton || !nav) return;
+  nav.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("menu-open");
+  if (returnFocus) menuButton.focus();
+}
+
+function openMenu() {
+  if (!menuButton || !nav) return;
+  nav.classList.add("open");
+  menuButton.setAttribute("aria-expanded", "true");
+  document.body.classList.add("menu-open");
+}
+
+// Accessible, touch-friendly mobile navigation.
 menuButton?.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
+  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+  if (isOpen) closeMenu();
+  else openMenu();
 });
 
-document.querySelectorAll(".nav-links a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuButton?.setAttribute("aria-expanded", "false");
-  });
+nav?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => closeMenu());
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
+    closeMenu({ returnFocus: true });
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (menuButton?.getAttribute("aria-expanded") !== "true") return;
+  if (!nav?.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+});
+
+const desktopQuery = window.matchMedia("(min-width: 651px)");
+desktopQuery.addEventListener?.("change", (event) => {
+  if (event.matches) closeMenu();
+});
+
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
 // Reveal sections as they enter the viewport, with a subtle stagger.
 const revealItems = document.querySelectorAll(".reveal");
@@ -43,6 +73,7 @@ const trackedSections = sectionLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
 let scrollTicking = false;
+
 function updateScrollUI() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
@@ -60,6 +91,7 @@ function updateScrollUI() {
   });
   scrollTicking = false;
 }
+
 window.addEventListener("scroll", () => {
   if (!scrollTicking) {
     window.requestAnimationFrame(updateScrollUI);
@@ -88,12 +120,9 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMo
       const rotateX = (0.5 - y) * 5;
       card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
     });
-    card.addEventListener("pointerleave", () => {
-      card.style.transform = "";
-    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
   });
 
-  // Very restrained portrait parallax.
   const portrait = document.querySelector(".photo-frame");
   const heroVisual = document.querySelector(".hero-visual");
   heroVisual?.addEventListener("pointermove", (event) => {

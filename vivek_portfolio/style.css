@@ -216,3 +216,30 @@ body.pointer-active::before{opacity:1}
     background: linear-gradient(110deg, rgba(125, 155, 255, .16), rgba(88, 205, 221, .14));
   }
 }
+
+
+/* Contact links: compact brand icons, clear clickable labels, no exposed URLs */
+.contact-detail .contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 8px;
+  color: #d9e2f1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.contact-detail .contact-link:hover { color: var(--cyan); }
+.contact-icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: #8fa8d5;
+}
+.contact-icon.brand-icon { fill: currentColor; stroke: none; }
+.contact-detail .contact-arrow { color: var(--cyan); margin-left: 3px; }
+.contact-detail .location-link { cursor: default; }

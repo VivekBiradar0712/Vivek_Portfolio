@@ -243,3 +243,52 @@ body.pointer-active::before{opacity:1}
 .contact-icon.brand-icon { fill: currentColor; stroke: none; }
 .contact-detail .contact-arrow { color: var(--cyan); margin-left: 3px; }
 .contact-detail .location-link { cursor: default; }
+
+
+/* Clean single-line contact rows: one label beside each icon, no duplicate headings */
+.contact-side .contact-detail {
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  padding: 14px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.contact-side .contact-detail .contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0;
+  color: #d9e2f1;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.contact-side .contact-detail a.contact-link:hover {
+  color: var(--cyan);
+  transform: translateX(3px);
+}
+.contact-side .contact-icon {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  color: #91a9d8;
+}
+.contact-side .contact-icon.brand-icon {
+  color: #a9bcff;
+}
+.contact-side .contact-arrow {
+  color: var(--cyan);
+  margin-left: 4px;
+}
+.contact-side .location-link {
+  cursor: default;
+  color: #aebbd0 !important;
+}
+.contact-side .location-link .contact-icon {
+  color: #63d9e8;
+}
+@media (max-width: 650px) {
+  .contact-side .contact-detail { min-height: 58px; }
+}
